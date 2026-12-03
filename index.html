@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>SAS 1 KKA Kelas V SD - Kurikulum Merdeka</title>
+<style>
+  :root {
+    --primary: #1d4ed8;
+    --primary-dark: #1e3a8a;
+    --primary-light: #dbeafe;
+    --secondary: #0ea5e9;
+    --accent: #f59e0b;
+    --success: #16a34a;
+    --success-dark: #15803d;
+    --danger: #dc2626;
+    --bg: #eff6ff;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #cbd5e1;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background: linear-gradient(180deg, #dbeafe 0%, #f8fafc 45%, #eff6ff 100%);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 14px;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 540px;
+    margin: 0 auto;
+    flex: 1;
+  }
+
+  /* Header Banner */
+  .hero-banner {
+    background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 60%, #0284c7 100%);
+    color: white;
+    border-radius: 22px;
+    padding: 20px;
+    box-shadow: 0 10px 25px -5px rgba(29, 78, 216, 0.35);
+    margin-bottom: 16px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .badge-pill {
+    background: rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .badge-offline {
+    background: #fef3c7;
+    color: #92400e;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .hero-content {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .robot-avatar {
+    width: 66px;
+    height: 66px;
+    background: white;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  }
+
+  .hero-title h1 {
+    font-size: 19px;
+    line-height: 1.25;
+    font-weight: 800;
+    margin-bottom: 4px;
+  }
+
+  .hero-title p {
+    font-size: 13px;
+    opacity: 0.92;
+    line-height: 1.35;
+  }
+
+  /* Card */
+  .card {
+    background: var(--card);
+    border-radius: 22px;
+    padding: 20px;
+    box-shadow: 0 8px 24px -4px rgba(15, 23, 42, 0.08);
+    border: 1px solid #e2e8f0;
+    margin-bottom: 16px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #f1f5f9;
+  }
+
+  .section-icon {
+    width: 38px;
+    height: 38px;
+    background: #eff6ff;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+  }
+
+  .section-header h2 {
+    font-size: 17px;
+    font-weight: 800;
+    color: #0f172a;
+  }
+
+  .form-group {
+    margin-bottom: 14px;
+  }
+
+  .form-group label {
+    display: block;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #334155;
+    margin-bottom: 6px;
+  }
+
+  .form-control {
+    width: 100%;
+    padding: 13px 15px;
+    border: 2px solid #cbd5e1;
+    border-radius: 14px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #0f172a;
+    background: #fff;
+    transition: all 0.2s;
+  }
+
+  .form-control:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(29, 78, 216, 0.12);
+  }
+
+  .form-control[readonly] {
+    background: #e2e8f0;
+    color: #334155;
+    border-color: #cbd5e1;
+  }
+
+  .token-hint {
+    display: inline-block;
+    margin-top: 8px;
+    background: #fef9c3;
+    border: 1px solid #fde047;
+    color: #854d0e;
+    padding: 6px 12px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .info-box {
+    background: #f8fafc;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 16px 0;
+    font-size: 13.5px;
+    line-height: 1.4;
+    color: #334155;
+  }
+
+  /* Buttons */
+  .btn {
+    width: 100%;
+    padding: 15px 18px;
+    border: none;
+    border-radius: 16px;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    text-decoration: none;
+    transition: transform 0.12s, box-shadow 0.12s;
+    text-align: center;
+  }
+
+  .btn:active {
+    transform: translateY(2px);
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    color: white;
+    box-shadow: 0 5px 0 #1e3a8a;
+  }
+
+  .btn-success {
+    background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+    color: white;
+    box-shadow: 0 5px 0 #15803d;
+  }
+
+  .btn-wa-direct {
+    background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%);
+    color: white;
+    box-shadow: 0 4px 0 #115e59;
+    font-size: 14.5px;
+    padding: 13px 16px;
+  }
+
+  .btn-outline {
+    background: #f1f5f9;
+    color: #1e293b;
+    border: 2px solid #cbd5e1;
+    box-shadow: 0 3px 0 #cbd5e1;
+    font-size: 14px;
+    padding: 12px 16px;
+  }
+
+  .btn-nav {
+    width: auto;
+    flex: 1;
+    padding: 13px 14px;
+    font-size: 14.5px;
+  }
+
+  /* Exam Screen */
+  .hidden { display: none !important; }
+
+  .exam-topbar {
+    background: white;
+    border-radius: 18px;
+    padding: 12px 16px;
+    margin-bottom: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+    border: 1px solid #e2e8f0;
+  }
+
+  .topbar-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+
+  .student-tag {
+    font-size: 13px;
+    font-weight: 700;
+    color: #1e3a8a;
+  }
+
+  .timer-pill {
+    background: #eff6ff;
+    color: #1d4ed8;
+    border: 1.5px solid #93c5fd;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 14px;
+  }
+
+  .timer-pill.warning {
+    background: #fef2f2;
+    color: #dc2626;
+    border-color: #fca5a5;
+    animation: pulse 1s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.04); }
+  }
+
+  .progress-wrap {
+    width: 100%;
+    height: 10px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #2563eb, #10b981);
+    width: 0%;
+    transition: width 0.3s ease;
+  }
+
+  .q-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+
+  .q-number {
+    background: #1d4ed8;
+    color: white;
+    padding: 5px 13px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    font-weight: 800;
+  }
+
+  .q-bab {
+    font-size: 12px;
+    font-weight: 700;
+    color: #0369a1;
+    background: #e0f2fe;
+    padding: 5px 10px;
+    border-radius: 8px;
+  }
+
+  .q-text {
+    font-size: 16px;
+    line-height: 1.55;
+    font-weight: 600;
+    color: #0f172a;
+    margin-bottom: 16px;
+  }
+
+  .q-visual {
+    background: #f8fafc;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 14px;
+    padding: 12px;
+    margin-bottom: 16px;
+    text-align: center;
+  }
+
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .option-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 14px;
+    border: 2px solid #cbd5e1;
+    border-radius: 15px;
+    background: #fff;
+    cursor: pointer;
+    transition: all 0.15s;
+    text-align: left;
+  }
+
+  .option-item.selected {
+    border-color: #2563eb;
+    background: #eff6ff;
+    box-shadow: 0 3px 0 #93c5fd;
+  }
+
+  .option-letter {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: #f1f5f9;
+    color: #334155;
+    font-weight: 800;
+    font-size: 14.5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .option-item.selected .option-letter {
+    background: #2563eb;
+    color: white;
+  }
+
+  .option-text {
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: #1e293b;
+  }
+
+  .nav-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 18px;
+  }
+
+  /* Grid Nomor Soal */
+  .grid-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #475569;
+    margin-bottom: 10px;
+  }
+
+  .num-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+  }
+
+  .num-btn {
+    padding: 10px 0;
+    border-radius: 11px;
+    border: 1.5px solid #cbd5e1;
+    background: #f8fafc;
+    font-weight: 800;
+    font-size: 13.5px;
+    color: #334155;
+    cursor: pointer;
+  }
+
+  .num-btn.answered {
+    background: #dcfce7;
+    border-color: #22c55e;
+    color: #166534;
+  }
+
+  .num-btn.active {
+    border-color: #1d4ed8;
+    background: #1d4ed8;
+    color: white;
+  }
+
+  /* Result Screen */
+  .score-box {
+    background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
+    color: white;
+    border-radius: 20px;
+    padding: 22px 18px;
+    text-align: center;
+    margin-bottom: 16px;
+  }
+
+  .score-number {
+    font-size: 54px;
+    font-weight: 900;
+    line-height: 1.05;
+    margin: 6px 0;
+    color: #fde047;
+  }
+
+  .detail-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 16px;
+    font-size: 14px;
+  }
+
+  .detail-table td {
+    padding: 9px 6px;
+    border-bottom: 1px solid #e2e8f0;
+  }
+
+  .detail-table td:first-child {
+    color: #64748b;
+    font-weight: 600;
+  }
+
+  .detail-table td:last-child {
+    text-align: right;
+    font-weight: 800;
+    color: #0f172a;
+  }
+
+  .action-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .copy-feedback {
+    background: #dcfce7;
+    color: #166534;
+    border: 1px solid #86efac;
+    padding: 10px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: center;
+    display: none;
+  }
+
+  .alert-cheat {
+    background: #fef2f2;
+    border: 1.5px solid #fca5a5;
+    color: #991b1b;
+    padding: 10px 12px;
+    border-radius: 12px;
+    font-size: 12.5px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    display: none;
+  }
+
+  /* Footer Tunggal */
+  .app-footer {
+    text-align: center;
+    padding: 12px 8px 20px;
+    font-size: 12.5px;
+    color: #475569;
+    font-weight: 600;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <!-- HEADER BANNER -->
+  <div class="hero-banner">
+    <div class="hero-badges">
+      <span class="badge-pill">✨ Kurikulum Merdeka • Fase C</span>
+      <span class="badge-offline">⚡ Mode Ujian Offline</span>
+    </div>
+    <div class="hero-content">
+      <div class="robot-avatar">
+        <svg width="46" height="46" viewBox="0 0 64 64" fill="none">
+          <rect x="29" y="4" width="6" height="8" rx="3" fill="#f59e0b"/>
+          <circle cx="32" cy="4" r="4" fill="#ef4444"/>
+          <rect x="12" y="12" width="40" height="32" rx="10" fill="#2563eb"/>
+          <rect x="17" y="18" width="30" height="16" rx="6" fill="#0f172a"/>
+          <circle cx="25" cy="26" r="3.5" fill="#38bdf8"/>
+          <circle cx="39" cy="26" r="3.5" fill="#38bdf8"/>
+          <rect x="24" y="38" width="16" height="4" rx="2" fill="#93c5fd"/>
+          <rect x="18" y="47" width="28" height="11" rx="5" fill="#10b981"/>
+          <circle cx="26" cy="52.5" r="2" fill="#fff"/>
+          <circle cx="32" cy="52.5" r="2" fill="#fff"/>
+          <circle cx="38" cy="52.5" r="2" fill="#fff"/>
+        </svg>
+      </div>
+      <div class="hero-title">
+        <h1>Asesmen Sumatif Akhir Semester (SAS) 1</h1>
+        <p>Koding dan Kecerdasan Artifisial (KKA)<br>• Kelas V SD</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- HALAMAN 1: LOGIN PESERTA -->
+  <div id="login-screen" class="card">
+    <div class="section-header">
+      <div class="section-icon">🎒</div>
+      <h2>Data Diri Peserta Ujian</h2>
+    </div>
+
+    <div class="form-group">
+      <label for="input-nama">Nama Lengkap Siswa *</label>
+      <input type="text" id="input-nama" class="form-control" placeholder="Tulis nama lengkapmu di sini..." autocomplete="off">
+    </div>
+
+    <div class="form-group">
+      <label for="input-absen">Nomor Absen *</label>
+      <input type="number" id="input-absen" class="form-control" placeholder="Contoh: 15" min="1" max="60">
+    </div>
+
+    <div class="form-group">
+      <label>Kelas</label>
+      <input type="text" class="form-control" value="V (Lima)" readonly>
+    </div>
+
+    <div class="form-group">
+      <label for="input-token">Token Ujian *</label>
+      <input type="text" id="input-token" class="form-control" placeholder="KETIK TOKEN UJIAN..." style="text-transform: uppercase;" autocomplete="off">
+      <div class="token-hint">🔑 Token Ujian: SAS2026</div>
+    </div>
+
+    <div class="info-box">
+      <span style="font-size: 24px;">📝</span>
+      <div>
+        <strong>25 Soal Pilihan Ganda</strong> dari Buku KKA (SIBI) <strong>Bab 1 &amp; Bab 2</strong> dengan waktu <strong>45 menit</strong>. Dilarang keluar/pindah layar selama ujian.
+      </div>
+    </div>
+
+    <button type="button" class="btn btn-primary" onclick="mulaiUjian()">
+      🚀 Mulai Mengerjakan Ujian
+    </button>
+  </div>
+
+  <!-- HALAMAN 2: PENGERJAAN SOAL -->
+  <div id="exam-screen" class="hidden">
+    <div class="exam-topbar">
+      <div class="topbar-row">
+        <div class="student-tag" id="display-peserta">Siswa • Absen -</div>
+        <div class="timer-pill" id="timer-display">⏱️ 45:00</div>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-fill" id="progress-bar"></div>
+      </div>
+    </div>
+
+    <div id="cheat-banner" class="alert-cheat">
+      ⚠️ Peringatan: Terdeteksi pindah layar/aplikasi (<span id="cheat-count-live">0</span>x). Tetap fokus di halaman ujian!
+    </div>
+
+    <div class="card">
+      <div class="q-meta">
+        <span class="q-number" id="q-num-badge">Soal 1 / 25</span>
+        <span class="q-bab" id="q-bab-badge">Bab 1: Berpikir Komputasional</span>
+      </div>
+
+      <div class="q-text" id="q-text">Memuat soal...</div>
+      <div class="q-visual hidden" id="q-visual"></div>
+      <div class="options-list" id="options-container"></div>
+
+      <div class="nav-buttons">
+        <button type="button" class="btn btn-outline btn-nav" id="btn-prev" onclick="prevSoal()">⬅️ Sebelumnya</button>
+        <button type="button" class="btn btn-primary btn-nav" id="btn-next" onclick="nextSoal()">Selanjutnya ➡️</button>
+        <button type="button" class="btn btn-success btn-nav hidden" id="btn-finish" onclick="konfirmasiSelesai()">✅ Selesai</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="grid-title">Navigasi Nomor Soal (Hijau = Sudah Dijawab):</div>
+      <div class="num-grid" id="num-grid"></div>
+    </div>
+  </div>
+
+  <!-- HALAMAN 3: HASIL & KIRIM WA -->
+  <div id="result-screen" class="card hidden">
+    <div class="score-box">
+      <div style="font-size: 13px; font-weight: 700; opacity: 0.9;">🎉 UJIAN SELESAI DIKERJAKAN</div>
+      <div class="score-number" id="res-nilai">0</div>
+      <div id="res-predikat" style="font-size: 15px; font-weight: 800;">Predikat: -</div>
+    </div>
+
+    <table class="detail-table">
+      <tr><td>Nama Siswa</td><td id="res-nama">-</td></tr>
+      <tr><td>Nomor Absen / Kelas</td><td id="res-absen">-</td></tr>
+      <tr><td>Jawaban Benar / Salah</td><td id="res-bs">-</td></tr>
+      <tr><td>Pindah Layar / Tab</td><td id="res-cheat">0 kali</td></tr>
+      <tr><td>Kode Verifikasi</td><td id="res-kode" style="font-family: monospace; color: #1d4ed8;">-</td></tr>
+    </table>
+
+    <div style="background: #fefce8; border: 1.5px solid #fde047; border-radius: 14px; padding: 12px; font-size: 13px; color: #854d0e; margin-bottom: 14px; line-height: 1.45;">
+      <strong>📌 Langkah Terakhir:</strong> Tekan tombol hijau di bawah untuk mengirim nilai ke WhatsApp Guru (<strong>085624718366</strong>). Jika tombol pertama tidak merespons di HP-mu, gunakan tombol cadangan atau salin teks laporan.
+    </div>
+
+    <div class="action-stack">
+      <!-- Tombol 1: Tautan Langsung https://wa.me (Tanpa window.open agar tidak diblokir) -->
+      <a id="link-wa-web" href="#" target="_blank" rel="noopener" class="btn btn-success">
+        📲 1. Kirim Nilai ke WA Guru
+      </a>
+
+      <!-- Tombol 2: Skema Aplikasi Langsung whatsapp://send -->
+      <a id="link-wa-app" href="#" class="btn btn-wa-direct">
+        💬 2. Buka Aplikasi WA Langsung (Alternatif)
+      </a>
+
+      <!-- Tombol 3: Salin Teks Laporan 100% Anti-Gagal -->
+      <button type="button" class="btn btn-outline" onclick="salinLaporanWA()">
+        📋 3. Salin Teks Laporan Nilai (Manual)
+      </button>
+
+      <div id="copy-feedback" class="copy-feedback">
+        ✅ Teks laporan berhasil disalin! Silakan buka WhatsApp dan tempel (Paste) ke nomor Guru: 085624718366
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER TUNGGAL -->
+  <footer class="app-footer">
+    Dikembangkan oleh <strong>Asep Jamhur, S.Pd., M.M.</strong>
+  </footer>
+</div>
+
+<script>
+  const NOMOR_WA_GURU = "6285624718366";
+  const TOKEN_VALID = "SAS2026";
+  const DURASI_DETIK = 45 * 60;
+
+  // 25 Soal Resmi Buku KKA Kelas V SD (SIBI Kemendikdasmen) - Bab 1 & Bab 2
+  const BANK_SOAL = [
+    // BAB 1: BERPIKIR KOMPUTASIONAL: MENEMUKAN SOLUSI (13 Soal)
+    {
+      bab: "Bab 1 • Berpikir Komputasional",
+      q: "Saat berangkat ke sekolah, Raka mendapati jalan utama sedang diperbaiki sehingga macet parah. Langkah pertama berpikir komputasional untuk memahami masalah sehari-hari tersebut adalah ...",
+      opts: [
+        "Mengidentifikasi penyebab kemacetan dan mencari informasi jalur alternatif yang bisa dilalui",
+        "Langsung pulang ke rumah tanpa memberi tahu guru di sekolah",
+        "Menangis di pinggir jalan menunggu perbaikan jalan selesai",
+        "Menyalahkan pengendara lain yang lewat di jalan tersebut"
+      ],
+      ans: 0
+    },
+    {
+      bab: "Bab 1 • Berpikir Komputasional",
+      q: "Mengapa masalah sehari-hari yang besar sering terasa sulit diselesaikan jika dikerjakan sekaligus tanpa perencanaan?",
+      opts: [
+        "Karena masalah besar memiliki banyak bagian yang saling berkaitan sehingga perlu diuraikan satu per satu",
+        "Karena masalah besar hanya bisa diselesaikan oleh robot super canggih",
+        "Karena tidak ada masalah yang bisa dipecahkan secara bertahap",
+        "Karena berpikir sistematis membutuhkan waktu berbulan-bulan"
+      ],
+      ans: 0
+    },
+    {
+      bab: "Bab 1 • Berpikir Komputasional",
+      q: "Siti ingin merapikan kamar tidurnya yang sangat berantakan. Ia membagi pekerjaan menjadi bagian kecil: (1) merapikan buku di rak, (2) melipat baju ke lemari, dan (3) menyapu lantai. Cara memecahkan masalah ini disebut ...",
+      opts: [
+        "Dekomposisi",
+        "Abstraksi",
+        "Pengenalan Pola",
+        "Pengulangan"
+      ],
+      ans: 0
+    },
+    {
+      bab: "Bab 1 • Berpikir Komputasional",
+      q: "Perhatikan urutan gambar bangun datar berikut: 🔵, 🔺, 🟩, 🔵, 🔺, 🟩, 🔵, ... Bangun datar berikutnya yang tepat untuk melengkapi pola tersebut adalah ...",
+      opts: [
+        "🔺 (Segitiga merah)",
+        "🔵 (Lingkaran biru)",
+        "🟩 (Persegi hijau)",
+        "⭐ (Bintang kuning)"
+      ],
+      ans: 0
+    },
+    {
+      bab: "Bab 1 • Berpikir Komputasional",
+      q: "Perhatikan deret bilangan berikut: 3, 6, 12, 24, ... Berdasarkan pola keteraturannya, bilangan selanjutnya adalah ...",
+      opts: [
+        "48",
+        "30",
+        "36",
+        "42"
+      ],
+      ans: 0
+    },
+    {
+      bab: "Bab 1 • Berpikir Komputasional",
+      q: "Budi diminta membuat peta rute dari gerbang sekolah menuju ruang UKS agar teman barunya tidak tersesat. Budi hanya menggambar garis jalan utama, arah belokan, dan tulisan ruang UKS tanpa menggambar setiap pot bunga atau warna cat tembok. Budi menerapkan prinsip ...",
+      opts: [
+        "Abstraksi",
+        "Dekomposisi",
+        "Algoritma",
+        "Debugging"
+      ],
+      ans: 0
+    },
+    {
+      bab: "Bab 1 • Berpikir Komputasional",
+      q: "Urutan langkah-langkah logis, terstruktur, dan berurutan dari awal hingga akhir untuk menyelesaikan suatu pekerjaan disebut ...",
+      opts: [
+        "Algoritma",
+        "Abstraksi",
+        "Perangkat keras",
+        "Informasi pribadi"
+      ],
+      ans: 0
+    },
+    {
+      bab: "Bab 1 • Berpikir Komputasional",
+      q: "Perhatikan instruksi berikut:\n(1) Tuang air panas ke dalam gelas\n(2) Masukkan satu kantong teh celup\n(3) Aduk hingga teh larut dan siap diminum\n(4) Masukkan gula secukupnya\nUrutan algoritma membuat teh manis yang paling logis adalah ...",
+      opts: [
+        "(2) - (4) - (1) - (3)",
+        "(1) - (3) - (2) - (4)",
+        "(3) - (2) - (1) - (4)",
+        "(4) - (3) - (2) - (1)"
+      ],
+      ans: 0
+    },
+    {
+      bab: "Bab 1 • Berpikir Komputasional",
+      q: "Sebuah robot berada di kotak START (kiri bawah) menghadap ke kanan. Untuk mencapai kotak BINTANG (2 langkah ke kanan, lalu 1 langkah ke atas), instruksi terstruktur yang tepat adalah ...",
+      visual: `<svg width="160" height="120" viewBox="0 0 160 120"><rect x="10" y="10" width="45" height="45" fill="#fff" stroke="#94a3b8" stroke-width="2"/><rect x="55" y="10" width="45" height="45" fill="#fff" stroke="#94a3b8" stroke-width="2"/><rect x="100" y="10" width="45" height="45" fill="#fef08a" stroke="#eab308" stroke-width="2"/><text x="122" y="39" font-size="22" text-anchor="middle">⭐</text><rect x="10" y="55" width="45" height="45" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><text x="32" y="84" font-size="22" text-anchor="middle">🤖</text><rect x="55" y="55" width="45" height="45" fill="#fff" stroke="#94a3b8" stroke-width="2"/><rect x="100" y="55" width="45" height="45" fill="#fff" stroke="#94a3b8" stroke-width="2"/></svg>`,
+      opts: [
+        "Maju 2 langkah, Belok kiri, Maju 1 langkah",
+        "Maju 1 langkah, Belok kanan, Maju 2 langkah",
+        "Belok kiri, Maju 2 langkah, Belok kanan",
+        "Maju 3 langkah lurus ke depan"
+      ],
+      ans: 0
+    },
+    {
+      bab: "Bab 1 • Berpikir Komputasional",
+      q: "Lampu taman otomatis diprogram dengan aturan: 'JIKA hari sudah gelap, MAKA nyalakan lampu. JIKA hari masih terang, MAKA matikan lampu.' Jika saat ini pukul 12.00 siang yang cerah, kondisi lampu taman adalah ...",
+      opts: [
+        "Mati (tidak menyala)",
+        "Menyala terang",
+        "Berkedip cepat",
+        "Rusak"
+      ],
+      ans: 0
+    },
+    {
+      bab: "Bab 1 • Berpikir Komputasional",
+      q: "Dina menulis instruksi memakai sepatu: '1. Pakai sepatu, 2. Ikat tali sepatu, 3. Pakai kaus kaki'. Instruksi tersebut gagal dilakukan karena urutannya keliru. Proses mencari dan memperbaiki kesalahan urutan instruksi disebut ...",
+      opts: [
+        "Debugging (memperbaiki kesalahan logika)",
+        "Abstraksi data",
+        "Enkripsi sandi",
+        "Instalasi aplikasi"
+      ],
+      ans: 0
+    },
+    {
+      bab: "Bab 1 • Berpikir Komputasional",
+      q: "Mengapa instruksi yang diberikan kepada komputer atau robot harus ditulis secara jelas, rinci, dan tidak bermakna ganda?",
+      opts: [
+        "Karena komputer hanya menjalankan perintah persis sesuai instruksi yang dituliskan manusia",
+        "Karena komputer bisa marah jika tulisannya kurang rapi",
+        "Karena komputer memiliki perasaan seperti manusia",
+        "Agar layar komputer tidak cepat panas"
+      ],
+      ans: 0
+    },
+    {
+      bab: "Bab 1 • Berpikir Komputasional",
+      q: "Ibu guru ingin membagikan 30 buku tulis kepada 5 kelompok siswa sama banyak. Menghitung jumlah buku per kelompok (30 ÷ 5 = 6 buku) sebelum membagikannya merupakan contoh penerapan ...",
+      opts: [
+        "Pemecahan masalah secara sistematis dan terukur",
+        "Menebak jawaban tanpa menghitung",
+        "Mengabaikan aturan pembagian",
+        "Penggunaan perangkat keras"
+      ],
+      ans: 0
+    },
+
+    // BAB 2: MENGENAL TEKNOLOGI DIGITAL: CANGGIH, SERU, TETAPI HARUS BIJAK! (12 Soal)
+    {
+      bab: "Bab 2 • Mengenal Teknologi Digital",
+      q: "Contoh pemanfaatan teknologi digital yang canggih dan bermanfaat positif bagi pelajar kelas V SD adalah ...",
+      opts: [
+        "Menggunakan aplikasi edukasi untuk belajar berhitung dan mencari referensi materi pelajaran",
+        "Bermain game online terus-menerus hingga lupa waktu tidur dan belajar",
+        "Menyebarkan berita bohong di grup obrolan kelas",
+        "Mengejek teman melalui komentar di media sosial"
+      ],
+      ans: 0
+    },
+    {
+      bab: "Bab 2 • Mengenal Teknologi Digital",
+      q: "Apa dampak negatif jika seorang anak menggunakan gawai (smartphone/tablet) secara berlebihan tanpa batasan waktu?",
+      opts: [
+        "Mata menjadi cepat lelah, waktu belajar berkurang, dan kurang berinteraksi langsung dengan keluarga",
+        "Tubuh menjadi semakin bugar dan kuat berolahraga",
+        "Nilai semua mata pelajaran otomatis menjadi 100",
+        "Baterai gawai tidak akan pernah habis"
+      ],
+      ans: 0
+    },
+    {
+      bab: "Bab 2 • Mengenal Teknologi Digital",
+      q: "Sikap bijak saat menggunakan perangkat digital di rumah adalah ...",
+      opts: [
+        "Mematuhi kesepakatan batas waktu layar (screen time) dari orang tua dan mengutamakan tugas sekolah",
+        "Membuka semua tautan hadiah gratis yang muncul tiba-tiba di layar",
+        "Menggunakan HP sambil menyeberang jalan raya",
+        "Menonton video hingga larut malam menjelang ujian"
+      ],
+      ans: 0
+    },
+    {
+      bab: "Bab 2 • Mengenal Teknologi Digital",
+      q: "Bagian fisik dari komputer yang dapat dilihat secara langsung dan disentuh oleh tangan disebut ...",
+      opts: [
+        "Perangkat keras (Hardware)",
+        "Perangkat lunak (Software)",
+        "Data digital",
+        "Sinyal internet"
+      ],
+      ans: 0
+    },
+    {
+      bab: "Bab 2 • Mengenal Teknologi Digital",
+      q: "Manakah di bawah ini yang termasuk kelompok perangkat keras masukan (input device) untuk memasukkan data atau perintah ke komputer?",
+      opts: [
+        "Keyboard, mouse, dan mikrofon",
+        "Monitor, printer, dan speaker",
+        "Aplikasi pengolah kata dan peramban web",
+        "Sistem operasi Windows dan Android"
+      ],
+      ans: 0
+    },
+    {
+      bab: "Bab 2 • Mengenal Teknologi Digital",
+      q: "Perangkat keras komputer yang berfungsi menampilkan hasil pengolahan data dalam bentuk gambar atau tulisan di layar adalah ...",
+      opts: [
+        "Monitor",
+        "Keyboard",
+        "Mouse",
+        "Flashdisk"
+      ],
+      ans: 0
+    },
+    {
+      bab: "Bab 2 • Mengenal Teknologi Digital",
+      q: "Program atau aplikasi yang berisi kumpulan instruksi digital untuk menjalankan tugas tertentu pada komputer atau ponsel disebut ...",
+      opts: [
+        "Perangkat lunak (Software)",
+        "Perangkat keras (Hardware)",
+        "Kabel daya",
+        "Papan ketik"
+      ],
+      ans: 0
+    },
+    {
+      bab: "Bab 2 • Mengenal Teknologi Digital",
+      q: "Manakah pasangan yang tepat antara perangkat keras dan perangkat lunak komputer?",
+      opts: [
+        "Perangkat keras: Printer — Perangkat lunak: Aplikasi Pengolah Kata",
+        "Perangkat keras: Google Chrome — Perangkat lunak: Mouse",
+        "Perangkat keras: Sistem Operasi Android — Perangkat lunak: Layar Monitor",
+        "Perangkat keras: Aplikasi Game — Perangkat lunak: Keyboard"
+      ],
+      ans: 0
+    },
+    {
+      bab: "Bab 2 • Mengenal Teknologi Digital",
+      q: "Informasi pribadi di bawah ini yang HARUS dijaga kerahasiaannya dan tidak boleh dibagikan sembarangan di internet adalah ...",
+      opts: [
+        "Kata sandi (password) akun, alamat lengkap rumah, dan nomor telepon pribadi",
+        "Nama hewan peliharaan kesukaan",
+        "Judul buku cerita anak favorit",
+        "Nama mata pelajaran yang dipelajari di sekolah"
+      ],
+      ans: 0
+    },
+    {
+      bab: "Bab 2 • Mengenal Teknologi Digital",
+      q: "Ciri-ciri kata sandi (password) yang kuat dan aman untuk melindungi akun digital kita adalah ...",
+      opts: [
+        "Gabungan huruf besar, huruf kecil, angka, dan simbol yang tidak mudah ditebak orang lain",
+        "Menggunakan tanggal lahir sendiri seperti 12052015",
+        "Menggunakan angka berurutan seperti 12345678",
+        "Menggunakan nama panggilan sendiri saja"
+      ],
+      ans: 0
+    },
+    {
+      bab: "Bab 2 • Mengenal Teknologi Digital",
+      q: "Ketika bermain game online, ada orang asing yang mengirim pesan menanyakan alamat rumah dan nomor WhatsApp orang tuamu. Tindakan bijak yang harus kamu lakukan adalah ...",
+      opts: [
+        "Menolak memberikan informasi tersebut dan segera melapor kepada orang tua atau guru",
+        "Langsung memberikan alamat rumah agar mendapat hadiah item game",
+        "Mengirimkan foto kartu keluarga kepada orang asing tersebut",
+        "Mengajak orang asing tersebut bertemu sendirian tanpa sepengetahuan orang tua"
+      ],
+      ans: 0
+    },
+    {
+      bab: "Bab 2 • Mengenal Teknologi Digital",
+      q: "Jika kamu menggunakan komputer bersama di laboratorium sekolah untuk masuk ke suatu akun belajar, langkah keamanan penting setelah selesai menggunakannya adalah ...",
+      opts: [
+        "Melakukan keluar akun (Log Out / Sign Out) agar akun tidak disalahgunakan pengguna berikutnya",
+        "Langsung mematikan layar monitor tanpa keluar dari akun",
+        "Menyimpan kata sandi agar semua orang bisa masuk ke akun kita",
+        "Menuliskan kata sandi di kertas lalu menempelkannya di meja komputer"
+      ],
+      ans: 0
+    }
+  ];
+
+  // State Ujian
+  let soalAcak = [];
+  let jawabanSiswa = [];
+  let indeksAktif = 0;
+  let namaSiswa = "";
+  let absenSiswa = "";
+  let sisaDetik = DURASI_DETIK;
+  let timerInterval = null;
+  let jumlahPindahTab = 0;
+  let ujianBerjalan = false;
+  let teksLaporanFinal = "";
+
+  function shuffleArray(arr) {
+    const copy = [...arr];
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  function mulaiUjian() {
+    const nama = document.getElementById("input-nama").value.trim();
+    const absen = document.getElementById("input-absen").value.trim();
+    const token = document.getElementById("input-token").value.trim().toUpperCase();
+
+    if (!nama) {
+      alert("Mohon isi Nama Lengkap Siswa terlebih dahulu!");
+      document.getElementById("input-nama").focus();
+      return;
+    }
+    if (!absen) {
+      alert("Mohon isi Nomor Absen terlebih dahulu!");
+      document.getElementById("input-absen").focus();
+      return;
+    }
+    if (token !== TOKEN_VALID) {
+      alert("Token Ujian salah! Periksa kembali token ujian yang diberikan guru.");
+      document.getElementById("input-token").focus();
+      return;
+    }
+
+    namaSiswa = nama;
+    absenSiswa = absen;
+
+    // Acak soal dan acak opsi tiap soal
+    const acakUrutan = shuffleArray(BANK_SOAL);
+    soalAcak = acakUrutan.map((item) => {
+      const opsiDenganIndex = item.opts.map((teks, idx) => ({
+        teks,
+        isCorrect: idx === item.ans
+      }));
+      const opsiTeracak = shuffleArray(opsiDenganIndex);
+      return {
+        bab: item.bab,
+        q: item.q,
+        visual: item.visual || null,
+        opts: opsiTeracak.map((o) => o.teks),
+        ans: opsiTeracak.findIndex((o) => o.isCorrect)
+      };
+    });
+
+    jawabanSiswa = new Array(soalAcak.length).fill(null);
+    indeksAktif = 0;
+    ujianBerjalan = true;
+
+    document.getElementById("login-screen").classList.add("hidden");
+    document.getElementById("exam-screen").classList.remove("hidden");
+    document.getElementById("display-peserta").textContent = `${namaSiswa} • Absen ${absenSiswa}`;
+
+    buatGridNomor();
+    tampilkanSoal(0);
+    mulaiTimer();
+  }
+
+  function mulaiTimer() {
+    timerInterval = setInterval(() => {
+      sisaDetik--;
+      const menit = Math.floor(sisaDetik / 60);
+      const detik = sisaDetik % 60;
+      const el = document.getElementById("timer-display");
+      el.textContent = `⏱️ ${String(menit).padStart(2, "0")}:${String(detik).padStart(2, "0")}`;
+
+      if (sisaDetik <= 300) {
+        el.classList.add("warning");
+      }
+
+      if (sisaDetik <= 0) {
+        clearInterval(timerInterval);
+        alert("Waktu ujian telah habis! Jawabanmu akan dikumpulkan otomatis.");
+        selesaikanUjian();
+      }
+    }, 1000);
+  }
+
+  // Deteksi pindah tab / layar
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden && ujianBerjalan) {
+      jumlahPindahTab++;
+      document.getElementById("cheat-banner").style.display = "block";
+      document.getElementById("cheat-count-live").textContent = jumlahPindahTab;
+    }
+  });
+
+  function buatGridNomor() {
+    const grid = document.getElementById("num-grid");
+    grid.innerHTML = "";
+    soalAcak.forEach((_, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "num-btn";
+      btn.textContent = idx + 1;
+      btn.onclick = () => tampilkanSoal(idx);
+      grid.appendChild(btn);
+    });
+  }
+
+  function updateGridDanProgress() {
+    const btns = document.querySelectorAll(".num-btn");
+    let terjawab = 0;
+    btns.forEach((btn, idx) => {
+      btn.classList.remove("active", "answered");
+      if (jawabanSiswa[idx] !== null) {
+        btn.classList.add("answered");
+        terjawab++;
+      }
+      if (idx === indeksAktif) {
+        btn.classList.add("active");
+      }
+    });
+
+    const persen = Math.round((terjawab / soalAcak.length) * 100);
+    document.getElementById("progress-bar").style.width = `${persen}%`;
+  }
+
+  function tampilkanSoal(idx) {
+    indeksAktif = idx;
+    const item = soalAcak[idx];
+
+    document.getElementById("q-num-badge").textContent = `Soal ${idx + 1} / ${soalAcak.length}`;
+    document.getElementById("q-bab-badge").textContent = item.bab;
+    document.getElementById("q-text").innerHTML = item.q.replace(/\n/g, "<br>");
+
+    const visualBox = document.getElementById("q-visual");
+    if (item.visual) {
+      visualBox.innerHTML = item.visual;
+      visualBox.classList.remove("hidden");
+    } else {
+      visualBox.classList.add("hidden");
+    }
+
+    const container = document.getElementById("options-container");
+    container.innerHTML = "";
+    const huruf = ["A", "B", "C", "D"];
+
+    item.opts.forEach((teksOpsi, optIdx) => {
+      const div = document.createElement("div");
+      div.className = "option-item" + (jawabanSiswa[idx] === optIdx ? " selected" : "");
+      div.onclick = () => pilihJawaban(optIdx);
+
+      div.innerHTML = `
+        <div class="option-letter">${huruf[optIdx]}</div>
+        <div class="option-text">${teksOpsi}</div>
+      `;
+      container.appendChild(div);
+    });
+
+    document.getElementById("btn-prev").style.visibility = idx === 0 ? "hidden" : "visible";
+
+    if (idx === soalAcak.length - 1) {
+      document.getElementById("btn-next").classList.add("hidden");
+      document.getElementById("btn-finish").classList.remove("hidden");
+    } else {
+      document.getElementById("btn-next").classList.remove("hidden");
+      document.getElementById("btn-finish").classList.add("hidden");
+    }
+
+    updateGridDanProgress();
+  }
+
+  function pilihJawaban(optIdx) {
+    jawabanSiswa[indeksAktif] = optIdx;
+    tampilkanSoal(indeksAktif);
+  }
+
+  function prevSoal() {
+    if (indeksAktif > 0) tampilkanSoal(indeksAktif - 1);
+  }
+
+  function nextSoal() {
+    if (indeksAktif < soalAcak.length - 1) tampilkanSoal(indeksAktif + 1);
+  }
+
+  function konfirmasiSelesai() {
+    const belum = jawabanSiswa.filter((j) => j === null).length;
+    if (belum > 0) {
+      const lanjut = confirm(`Masih ada ${belum} soal yang belum dijawab. Yakin ingin mengumpulkan ujian sekarang?`);
+      if (!lanjut) return;
+    } else {
+      const yakin = confirm("Semua soal sudah dijawab. Yakin ingin mengakhiri ujian dan melihat hasil?");
+      if (!yakin) return;
+    }
+    selesaikanUjian();
+  }
+
+  function buatKodeVerifikasi(nama, absen, nilai, cheat) {
+    const raw = `${nama.toUpperCase()}|${absen}|${nilai}|${cheat}|SAS1KKA`;
+    let hash = 0;
+    for (let i = 0; i < raw.length; i++) {
+      hash = ((hash << 5) - hash) + raw.charCodeAt(i);
+      hash |= 0;
+    }
+    const hex = Math.abs(hash).toString(16).toUpperCase().padStart(6, "0").slice(0, 6);
+    return `SAS1-${hex}-${nilai}`;
+  }
+
+  function selesaikanUjian() {
+    ujianBerjalan = false;
+    clearInterval(timerInterval);
+
+    let benar = 0;
+    soalAcak.forEach((item, idx) => {
+      if (jawabanSiswa[idx] === item.ans) benar++;
+    });
+
+    const salah = soalAcak.length - benar;
+    const nilai = Math.round((benar / soalAcak.length) * 100);
+
+    let predikat = "Perlu Bimbingan";
+    if (nilai >= 90) predikat = "Sangat Baik (A)";
+    else if (nilai >= 80) predikat = "Baik (B)";
+    else if (nilai >= 70) predikat = "Cukup (C)";
+
+    const kodeVerifikasi = buatKodeVerifikasi(namaSiswa, absenSiswa, nilai, jumlahPindahTab);
+    const waktuSelesai = new Date().toLocaleString("id-ID", {
+      day: "2-digit", month: "2-digit", year: "numeric",
+      hour: "2-digit", minute: "2-digit"
+    });
+
+    document.getElementById("exam-screen").classList.add("hidden");
+    document.getElementById("result-screen").classList.remove("hidden");
+
+    document.getElementById("res-nilai").textContent = nilai;
+    document.getElementById("res-predikat").textContent = `Predikat: ${predikat}`;
+    document.getElementById("res-nama").textContent = namaSiswa;
+    document.getElementById("res-absen").textContent = `No. ${absenSiswa} / Kelas V`;
+    document.getElementById("res-bs").textContent = `${benar} Benar / ${salah} Salah`;
+    document.getElementById("res-cheat").textContent = `${jumlahPindahTab} kali`;
+    document.getElementById("res-kode").textContent = kodeVerifikasi;
+
+    // Susun pesan WhatsApp terformat
+    teksLaporanFinal =
+`*LAPORAN HASIL SAS 1 KKA KELAS V SD*
+----------------------------------
+Nama Siswa : ${namaSiswa}
+No. Absen  : ${absenSiswa}
+Kelas      : V (Lima)
+----------------------------------
+Benar      : ${benar} dari ${soalAcak.length} soal
+Salah      : ${salah} soal
+*NILAI AKHIR: ${nilai}*
+Predikat   : ${predikat}
+Pindah Tab : ${jumlahPindahTab} kali
+Waktu      : ${waktuSelesai}
+Kode Valid : ${kodeVerifikasi}
+----------------------------------
+_Dikirim dari Aplikasi SAS 1 KKA_`;
+
+    const encodedPesan = encodeURIComponent(teksLaporanFinal);
+
+    // Pasang langsung ke kedua jenis link WA agar bekerja di semua browser HP
+    document.getElementById("link-wa-web").href = `https://wa.me/${NOMOR_WA_GURU}?text=${encodedPesan}`;
+    document.getElementById("link-wa-app").href = `whatsapp://send?phone=${NOMOR_WA_GURU}&text=${encodedPesan}`;
+  }
+
+  function salinLaporanWA() {
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(teksLaporanFinal).then(() => {
+        document.getElementById("copy-feedback").style.display = "block";
+      }).catch(() => fallbackCopy());
+    } else {
+      fallbackCopy();
+    }
+  }
+
+  function fallbackCopy() {
+    const textarea = document.createElement("textarea");
+    textarea.value = teksLaporanFinal;
+    textarea.style.position = "fixed";
+    textarea.style.opacity = "0";
+    document.body.appendChild(textarea);
+    textarea.focus();
+    textarea.select();
+    try {
+      document.execCommand("copy");
+      document.getElementById("copy-feedback").style.display = "block";
+    } catch (err) {
+      alert("Silakan screenshot halaman nilai ini dan kirimkan ke WA Guru: 085624718366");
+    }
+    document.body.removeChild(textarea);
+  }
+</script>
+</body>
+</html>
